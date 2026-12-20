@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132e44">
+<meta name="description" content="云逛燕理，一场飘着雪的第一人称校园漫游。穿过燕京理工学院的校门，沿着英才大道，去图书馆和璞玉园看看。">
+<title>云逛燕理 · 燕京理工学院冬日漫游</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiMxNjM3NTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMyIgZD0iTTMgMzloNDRNNSAzNlYxOWg0MHYxN00yIDE4di01aDEydi0yaDIydjJoMTJ2NVpNOSAzNlYyM2g3djEzbTE4IDBWMjNoN3YxM20tMjEgMFYyM2gxMHYxM00xOSAxNWgxMiIvPjwvc3ZnPg==">
+<style>/*STYLE*/</style>
+</head>
+<body class="menu">
+<svg viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="options" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.65"/></symbol>
+  <symbol id="mapIcon" viewBox="0 0 24 24"><path d="M2.5 6 9 3l6 3 6.5-3v15L15 21l-6-3-6.5 3zM9 3v15m6 3V6"/></symbol>
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22m-3-19 3 3 3-3M9 20l3-3 3 3M2.5 6.5l19 11M3.5 10.5l4-1.1-1-4m11 13-1-4 4-1M2.5 17.5l19-11M6.5 18.5l1-4-4-1.1M20.5 10.5l-4-1.1 1-4"/></symbol>
+  <symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="3.3" r="1.7" fill="currentColor"/><path d="m5 12 2-4 5-1.5 4.2 5.1 3.8 1.1M12 7l-1.6 6 4.6 3.6 1.9 5.4M10 13l-1.5 4.4L4 21" stroke-width="2.1"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.4"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10q0 1 2 1"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="closeIcon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="jumpIcon" viewBox="0 0 24 24"><path d="M4 19q7-28 16 0M3 21h4m10 0h4"/><circle cx="12" cy="5.1" r="2.3" fill="currentColor"/></symbol>
+</svg>
+<canvas id="game" aria-label="燕京理工学院雪景"></canvas>
+<section id="home">
+  <div class="brand">
+    <svg class="gate" viewBox="0 0 50 40" aria-hidden="true"><path d="M3 34h44M5 31V14h40v17M2 13V8h12V6h22v2h12v5ZM9 31V18h7v13m18 0V18h7v13m-21 0V18h10v13M19 10h12"/></svg>
+    <div>燕京理工学院<small>YANCHING INSTITUTE OF TECHNOLOGY</small></div>
+  </div>
+  <div class="hero">
+    <div class="title"><h1>云逛燕理</h1><span class="seal">初雪</span></div>
+    <div class="subtitle"><svg><use href="#snow"/></svg>冬日校园漫游<i></i><span>WINTER WALK</span></div>
+    <div class="actions">
+      <button id="start" class="light"><svg><use href="#walk"/></svg>开始漫游</button>
+      <button class="glass" id="choose"><svg><use href="#mapIcon"/></svg>校园地图</button>
+    </div>
+  </div>
+  <div class="origin"><span><svg><use href="#pin"/></svg>出发地</span><nav id="gates" aria-label="选择出发地"></nav></div>
+  <button id="copyQQ" aria-label="复制作者 QQ 3280902005" title="复制作者 QQ"><span id="qqLabel" role="status">作者 QQ</span><b id="qqNumber">3280902005</b><svg><use href="#copy"/></svg></button>
+</section>
+<div id="hud">
+  <button id="radar" aria-label="校园地图"><canvas id="mini" width="300" height="300"></canvas><span><svg><use href="#pin"/></svg><b id="location">正南门</b><kbd>M</kbd></span></button>
+  <div id="status"><svg><use href="#snow"/></svg><span id="timeLabel">雪日</span></div>
+  <div id="unlock"><kbd>L</kbd> 释放鼠标　<kbd>G</kbd> 拍照　<kbd>H</kbd> 设置</div>
+  <div id="keys"><span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 快走</span><span><kbd>空格</kbd> 跳跃</span><span><kbd>M</kbd> 地图</span><span><kbd>Esc</kbd> 暂停</span></div>
+  <div id="touch"><div id="stick"><i></i></div><button id="jump" class="round" title="跳跃" aria-label="跳跃"><svg><use href="#jumpIcon"/></svg></button></div>
+</div>
+<nav class="toolbar" aria-label="漫游工具">
+  <button class="round" id="sound" title="关闭声音" aria-label="关闭声音"><svg><use href="#soundOn"/></svg></button>
+  <button class="round" id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+  <button class="round" id="photo" title="保存风景照 (G)" aria-label="保存风景照"><svg><use href="#camera"/></svg></button>
+  <button class="round" id="help" title="操作与设置 (H)" aria-label="操作与设置"><svg><use href="#options"/></svg></button>
+  <button class="round" id="pause" title="暂停" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button>
+</nav>
+<div id="notice" role="status" hidden></div>
+<div id="shade" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+    <header><h2 id="heading">校园地图</h2><button class="round" id="close" aria-label="关闭"><svg><use href="#closeIcon"/></svg></button></header>
+    <div id="atlas" hidden>
+      <div class="mapArea"><canvas id="map" width="1867" height="1188"></canvas><small>点击地点即可前往，带 ＊ 的名称或编号待核实。</small></div>
+      <div class="index"><nav id="tabs" aria-label="地点分类"></nav><div id="destinations"></div></div>
+    </div>
+    <div id="paused" hidden>
+      <button id="resume" class="primary">继续漫游</button>
+      <button id="openMap">校园地图</button><button id="openHelp">操作与设置</button>
+      <button id="reset">回到出发地</button><button id="exit">返回首页</button>
+    </div>
+    <div id="guide" hidden>
+      <label>光照<select id="day"><option value="0">雪日</option><option value="1">暮雪</option><option value="2">夜雪</option></select></label>
+      <label>降雪量<select id="flakes"><option value="0">小雪</option><option value="1" selected>中雪</option><option value="2">大雪</option></select></label>
+      <label>画质<select id="quality"><option value="0">自动</option><option value="1">高清</option><option value="2">流畅</option></select></label>
+      <label>转向灵敏度<input id="sensitivity" type="range" min=".3" max="2.2" value="1" step=".1"></label>
+      <label>行走起伏<input id="sway" type="checkbox" checked></label>
+      <div class="tips">
+        <p class="desktop">用 WASD 行走，按住 Shift 快走，空格跳跃。移动鼠标、拖动画面或用方向键转向。</p>
+        <p class="desktop">M 地图　T 光照　F 隐藏界面　G 拍照　P 暂停　L 锁定或释放鼠标</p>
+        <p class="mobile">拖动左侧摇杆行走，推到底快走。滑动右侧画面转向，点左上角地图切换地点。</p>
+        <p>个人创作的虚拟校园，仅供漫游体验。建筑与路线以实际校园为准。</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="splash"><svg><use href="#snow"/></svg><strong>云逛燕理</strong><p id="loading">正在准备冬日校园…</p><button hidden id="retry">重新打开</button></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
